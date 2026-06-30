@@ -23,27 +23,48 @@ represent them without error).
   in the center.** All three bids are equally optimal and the play is *opponent-proof*
   (it is a genuine pure saddle: lower value = upper value = ½ at the root).
 
-**Why three bids tie — the ½-plateau.** A bid `b` is optimal iff
-`WXr[100−b] ≥ ½ ≥ WXr[100−b−1]`, where `WXr[j]` is the value of being X with budget
-`j` against an opponent with the full 100 (placing the best first cell). `WXr` is a
-sharp S-curve: X is **lost (value 0) if left with ≤ 67**, **flat at exactly ½** over
-X-budgets `{70, 71}`, and a **forced win from 74**:
+**The value of a *bid*, not of being X.** What you optimize is the guaranteed value
+of the **bid itself**, `m(b)`, against a best-responding opponent:
+
+```
+m(b) = min over the opponent's reply of:
+         you win the auction  ->  become X with budget 100-b
+         tie                  ->  coin (½)
+         opponent overbids    ->  it becomes X, you are O
+```
+
+Plotted directly, the game value `m(b)` is **flat at exactly ½ over bids 28–30** and
+drops off sharply on either side (27 → ⅜, 31 → 5⁄16):
+
+![Opening bid vs game value](img/opening_value.png)
+
+**Why the three bids tie at ½ — even though the budget-70/71/72 values do *not*.**
+This is the subtle point. Let `WXr[j]` be the value of being X *given you won the
+auction* at a price leaving budget `j` (opponent on the full 100). `WXr` is **not** the
+value of a bid — it assumes you won. It is a sharp S-curve: X is lost (0) up to budget
+67, flat at ½ over `{70, 71}`, a forced win (1) from 74:
 
 | X-budget after paying `j` | ≤67 | 68 | 69 | **70** | **71** | 72 | 73 | ≥74 |
 |---|---|---|---|---|---|---|---|---|
-| `WXr[j]` (value of being X) | 0 | 0.125 | 0.3125 | **0.5** | **0.5** | 0.625 | 0.883 | 1 |
+| `WXr[j]` (value of X *if you won*) | 0 | 0.125 | 0.3125 | **0.5** | **0.5** | 0.625 | 0.883 | 1 |
 
-The two-sided window over the ½-plateau picks `100−b ∈ {70,71,72}`, i.e.
-`b ∈ {28,29,30}`. (Bid 28 lands at budget 72 where `WXr = 5/8 > ½`, but its tie/loss
-branches still secure exactly ½.) Bids 27 and 31 secure only 3/8 and 5/16.
+The bid value `m(b)` clamps `WXr` with the opponent's reply, so the three optimal bids
+reach ½ for **different binding reasons**:
 
-The full transition, zoomed to X-budgets 60–80 (every integer):
+- **bid 30** (→ budget 70): if you win, `WXr[70] = ½` — the *win* is the binding term.
+- **bid 29** (→ budget 71): `WXr[71] = ½` — same.
+- **bid 28** (→ budget 72): winning *would* give `WXr[72] = 5⁄8 > ½`, **but the opponent
+  won't let you win that cheaply** — it overbids to 29, becomes X itself at budget 71
+  (`WXr[71] = ½`), leaving you `1 − ½ = ½` as O. Here the *opponent's overbid* binds,
+  not the win — which is exactly why `WXr[72] ≠ ½` yet bid 28 still secures ½.
 
-![Opening value curve, zoomed 60-80](img/opening_value.png)
+Formally `m(b) = ½` iff `WXr[100−b] ≥ ½` (winning is not a loss) **and** `WXr[99−b] ≤ ½`
+(a one-tugrik overbid does not hand the opponent a winning X). The S-curve crosses ½
+over budgets `{70, 71}`, and this two-sided window gives exactly `b ∈ {28, 29, 30}`.
 
-Intuition: the first move is an advantage, but its *price* in equilibrium equals its
-*worth* — paying ~29 brings the position back to a fair ½. Pay less and the opponent
-outbids you for it; pay more and you are too poor afterwards.
+Intuition: the first move is an advantage, but in equilibrium its *price* equals its
+*worth* — pay ~29 and the position is a fair ½; pay less and the opponent outbids you,
+pay more and you are too poor afterwards.
 
 ### 1.2 The game is fully pure-strategy solvable
 

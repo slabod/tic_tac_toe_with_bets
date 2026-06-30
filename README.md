@@ -74,6 +74,11 @@ policy *is* optimal play.
 | Does the optimal policy beat the bots? | **Yes — 100% vs all 22 heuristic bots**; **½ in self-play** |
 | Best simple heuristic | bid a **constant ~25–33%** of your budget each round |
 
+**The optimal opening at a glance** — the game value a bidder secures as a function of
+its first bid (against best play), flat at exactly ½ over bids 28–30:
+
+![Optimal opening bid vs game value](docs/img/opening_value.png)
+
 See **[docs/FINDINGS.md](docs/FINDINGS.md)** for the full game-theoretic discussion,
 the 10 120-game tournament, plots, and solver performance/verification details.
 

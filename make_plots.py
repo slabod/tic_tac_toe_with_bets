@@ -53,22 +53,33 @@ plt.ylabel('P(X-player wins the game), %')
 plt.title('Overpaying for the first move backfires (10 120-game tournament)')
 plt.tight_layout(); plt.savefig(os.path.join(IMG, 'overpay.png'), dpi=110); plt.close()
 
-# ---- Fig 3: opening value curve, zoomed to X-budget 60-80, every integer --
-js = list(range(60, 81))
-plt.figure(figsize=(9.5, 4.8))
-plt.plot(js, [WXr[j] for j in js], 'o-', color='C0', markersize=4)
+# ---- Fig 3: opening bid -> win probability (the quantity that pins 28-30) --
+def m(b1):                                       # maximin value of opening bid b1 (your expected score)
+    c = [0.5]                                     # tie -> coin
+    if b1 >= 1:   c.append(WXr[100 - b1])         # you win the auction -> X with budget 100-b1
+    if b1 <= 99:  c.append(1.0 - WXr[99 - b1])    # opponent's best reply: overbid by 1, become X itself
+    return min(c)
+mb = [m(b) for b in range(CAP + 1)]
+best = max(mb)
+opt = [b for b in range(CAP + 1) if abs(mb[b] - best) < 1e-9]
+
+bs = list(range(20, 41))
+plt.figure(figsize=(9, 4.6))
+plt.plot(bs, [mb[b] for b in bs], 'o-', color='C0', markersize=4)
 plt.axhline(0.5, ls='--', color='gray', lw=0.8)
-plt.axvspan(70, 72, color='C2', alpha=0.18,
-            label='X-budget after optimal pay: 70-72  (opening bid 28-30)')
-plt.xticks(js)
-plt.xlim(60, 80)
-plt.xlabel("X's budget after paying for the first move (opponent O has 100)")
-plt.ylabel('game value to X (optimal first cell)')
-plt.title('Value of being X vs price paid (zoom 60-80): the 1/2-plateau pins bid 28-30')
+plt.axvspan(opt[0], opt[-1], color='C2', alpha=0.20,
+            label=f'optimal opening bids {opt[0]}-{opt[-1]}  ->  game value 1/2')
+plt.plot(opt, [mb[b] for b in opt], 'o', color='C3', zorder=5)
+plt.xticks(bs)
+plt.xlim(20, 40)
+plt.xlabel('your opening bid (tugriks, out of 100)')
+plt.ylabel('game value to the bidder  (expected score; draw = 1/2)')
+plt.title('Opening bid -> guaranteed game value: flat at 1/2 exactly over bids 28-30')
 plt.legend(); plt.grid(alpha=0.3); plt.tight_layout()
 plt.savefig(os.path.join(IMG, 'opening_value.png'), dpi=110); plt.close()
 
-print('WXr[60..80]:', {j: round(WXr[j], 4) for j in range(60, 81)})
+print('m(b) game value near the peak:', {b: round(mb[b], 4) for b in range(25, 33)})
+print('optimal opening bids:', opt[0], '..', opt[-1])
 print('X@center value at equal budgets:',
       {b: round(centerline[b], 4) for b in [2, 3, 4, 6, 10, 20, 50, 100]})
 print('figures written to', IMG)
