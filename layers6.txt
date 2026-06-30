@@ -1,0 +1,22 @@
+cap=6
+non-terminal boards: 11093
+  layer 0: 1 boards
+  layer 1: 18 boards
+  layer 2: 144 boards
+  layer 3: 656 boards
+  layer 4: 1824 boards
+  layer 5: 3116 boards
+  layer 6: 3160 boards
+  layer 7: 1740 boards
+  layer 8: 434 boards
+  layer 9: 0 boards
+  done layer 9
+  done layer 8
+  done layer 7
+  done layer 6
+  done layer 5
+  done layer 4
+  done layer 3
+  done layer 2
+  done layer 1
+  done layer 0

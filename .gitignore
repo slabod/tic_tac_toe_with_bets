@@ -1,0 +1,4 @@
+# Generated artifacts — regenerable from the code, kept out of the repo.
+# (Curated analysis lives in docs/FINDINGS.md.)
+games/
+*.npz
